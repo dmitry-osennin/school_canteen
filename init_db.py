@@ -3,29 +3,27 @@ from models import db, User, Dish
 
 app = Flask(__name__)
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///canteen.db'
-app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 db.init_app(app)
 
 with app.app_context():
+    db.drop_all()
     db.create_all()
+
+    # Создаем 3 аккаунта администраторов
+    admin1 = User(username='admin1', password='555', role='admin', is_approved=True)
+    admin2 = User(username='admin2', password='888', role='admin', is_approved=True)
+    admin3 = User(username='admin3', password='999', role='admin', is_approved=True)
     
-    # 1) Создаем 3-х Админов (у них сразу is_approved = True)
-    admins = [
-        User(username="admin1", password="111", role="admin", is_approved=True),
-        User(username="admin2", password="222", role="admin", is_approved=True),
-        User(username="admin3", password="333", role="admin", is_approved=True)
+    # Начальное меню
+    menu = [
+        Dish(name='Борщ', composition='говядина, свекла, картофель', weight=250, price=110, quantity=40),
+        Dish(name='Плов', composition='рис, курица, морковь', weight=300, price=150, quantity=30),
+        Dish(name='Салат Витаминный', composition='капуста, яблоко, морковь', weight=100, price=45, quantity=25),
+        Dish(name='Компот', composition='яблоки, сахар, вода', weight=200, price=30, quantity=100),
+        Dish(name='Булочка с маком', composition='мука, сахар, мак', weight=80, price=55, quantity=20)
     ]
     
-    for a in admins:
-        if not User.query.filter_by(username=a.username).first():
-            db.session.add(a)
-
-    # 2) Создаем Меню (с ингредиентами для проверки аллергии)
-    if not Dish.query.first():
-        d1 = Dish(name="Омлет", price=100, ingredients="яйца, молоко, соль")
-        d2 = Dish(name="Арахисовая паста", price=150, ingredients="арахис, сахар, масло")
-        d3 = Dish(name="Гречка", price=50, ingredients="гречка, вода, масло")
-        db.session.add_all([d1, d2, d3])
-    
+    db.session.add_all([admin1, admin2, admin3])
+    db.session.add_all(menu)
     db.session.commit()
-    print("База canteen.db успешно создана. Админы и меню есть.")
+    print("База создана! Доступны 3 админа: admin1(555), admin2(888), admin3(999).")
