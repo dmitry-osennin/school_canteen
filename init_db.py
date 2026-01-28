@@ -13,6 +13,8 @@ with app.app_context():
     admin1 = User(username='admin1', password='555', role='admin', is_approved=True)
     admin2 = User(username='admin2', password='888', role='admin', is_approved=True)
     admin3 = User(username='admin3', password='999', role='admin', is_approved=True)
+
+    student1 = User(username='student1', password='123', role='student', is_approved=True, balance=0, allergens='говядина, морковь')
     
     # Начальное меню
     menu = [
@@ -23,7 +25,7 @@ with app.app_context():
         Dish(name='Булочка с маком', composition='мука, сахар, мак', weight=80, price=55, quantity=20)
     ]
     
-    db.session.add_all([admin1, admin2, admin3])
+    db.session.add_all([admin1, admin2, admin3, student1])
     db.session.add_all(menu)
     db.session.commit()
     print("База создана! Доступны 3 админа: admin1(555), admin2(888), admin3(999).")

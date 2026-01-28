@@ -1,0 +1,15 @@
+<!doctype html>
+<title>Hello from Flask</title>
+{% if user %}
+  <h1>Username: {{ user.username }}</h1>
+  <h3>Role: {{ user.role }}</h3>
+  {% if user.role == 'student' %}
+    <h3> Balance: {{ user.balance }} </h3>
+    <h3> Allergens: {{ user.allergens }} </h3>    
+    <a href="/dishes/">
+      dishes
+    </a>
+  {% endif %}
+{% else %}
+  <h1>Empty username</h1>
+{% endif %}

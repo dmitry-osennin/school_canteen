@@ -1,0 +1,10 @@
+<!doctype html>
+<title>List of dishes</title>
+{% if dishes %}
+    {% for dish in dishes %}
+        <h3> {{ dish.name }} </h3>
+        <br/>
+    {% endfor %}
+{% else %}
+    <h1> no dishes were found </h1>
+{% endif %}
