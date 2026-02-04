@@ -1,7 +1,7 @@
 <!doctype html>
 <title>Hello from Flask</title>
-{% if person %}
-  <h1>Hello {{ person }}!</h1>
+{% if user.username %}
+<h1>Hello {{ user.username }} ({{ user.role }})!</h1>
 {% else %}
-  <h1>Hello, World!</h1>
+<h1>Hello, World!</h1>
 {% endif %}
