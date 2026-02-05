@@ -4,7 +4,7 @@ from flask_login import LoginManager, UserMixin, login_required, login_user, cur
 
 # from sqlalchemy import select, create_engine
 # from sqlalchemy.orm import Session
-from forms import LoginForm
+from forms import LoginForm, RegistrationForm
 from models import db, User, Dish
 
 app = Flask(__name__)
@@ -20,6 +20,8 @@ login_manager.login_view = 'login'
 @login_manager.user_loader
 def load_user(user_id):
     return db.session.query(User).get(user_id)
+
+#
 
 @app.route('/login/', methods=['post',  'get'])
 def login():
@@ -42,12 +44,13 @@ def logout():
     flash("You have been logged out.")
     return redirect(url_for('login'))
 
-@app.route("/")
-def hello_world():
-    print("hello_world")
-    return "<p>Hello, World!</p>"
+#
 
-# @app.route('/hello/')
+@app.route("/")
+def index():
+    print("index")
+    return render_template('index.html')
+
 @app.route('/hello/<name>')
 @login_required
 def hello(name=None):
@@ -65,13 +68,13 @@ def user_list():
     print("users:", users)
     return render_template('user-list.html', users=users)
 
-@app.route('/dishes/')
+@app.route('/dish/')
 @login_required
-def dishes_list():
+def dish_list():
     stmt = db.select(Dish)
     dishes = db.session.execute(stmt).scalars().all()
     # print("users:", dishes)
-    return render_template('dishes-list.html', dishes=dishes)
+    return render_template('dish-list.html', dishes=dishes)
 
 @app.route('/profile/')
 @login_required
@@ -87,3 +90,17 @@ def user_profile(name=None):
     user = db.session.execute(stmt).scalar_one()
     print("user:", user)
     return render_template('user-profile.html', user=user)
+
+@app.route('/register', methods=['GET', 'POST'])
+def register():
+    if current_user.is_authenticated:
+        return redirect(url_for('index'))
+    form = RegistrationForm()
+    if form.validate_on_submit():
+        user = User(username=form.username.data, email=form.email.data)
+        user.set_password(form.password.data)
+        db.session.add(user)
+        db.session.commit()
+        flash('Congratulations, you are now a registered user!')
+        return redirect(url_for('login'))
+    return render_template('register.html', title='Register', form=form)

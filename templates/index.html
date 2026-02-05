@@ -1,0 +1,11 @@
+{% extends "_base.html" %}
+
+{% block content %}
+
+{% if current_user %}
+<h1>Привет, {{ current_user.username }}</h1>
+{% else %}
+<h2>You need to <a href="{{ url_for('logout') }}">login</a> to use this site</h2>
+{% endif %}
+
+{% endblock %}

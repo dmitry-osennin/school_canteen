@@ -1,0 +1,14 @@
+{% extends "_base.html" %}
+
+{% block content %}
+
+{% if dishes %}
+{% for dish in dishes %}
+<h3> {{ dish.name }} </h3>
+<br />
+{% endfor %}
+{% else %}
+<h1> no dishes were found </h1>
+{% endif %}
+
+{% endblock %}

@@ -1,16 +1,20 @@
-<!doctype html>
-<title>Hello from Flask</title>
-{% if users  %}
+{% extends "_base.html" %}
+
+{% block content %}
+
+{% if users %}
 
 <!-- <h1>Hello {{ users[0].username }}!</h1> -->
-  <!-- <h1>Your role is: {{ users[0].role }}!</h1> -->
+<!-- <h1>Your role is: {{ users[0].role }}!</h1> -->
 
-  {% for user in users %}
-    <a href="/user/{{ user.username }}">
-      {{ user.username }} -- {{ user.role }}
-    </a>
-    <br/>
-  {% endfor %}
+{% for user in users %}
+<a href="/user/{{ user.username }}">
+  {{ user.username }} -- {{ user.role }}
+</a>
+<br />
+{% endfor %}
 {% else %}
-  <h1>Пользователи не найдены</h1>
+<h1>Пользователи не найдены</h1>
 {% endif %}
+
+{% endblock %}

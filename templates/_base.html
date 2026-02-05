@@ -1,0 +1,23 @@
+<!doctype html>
+<html>
+
+<head>
+    {% if title %}
+    <title>{{ title }} - School Canteen</title>
+    {% else %}
+    <title>Welcome to School Canteen</title>
+    {% endif %}
+</head>
+
+<body>
+    <div>
+        School Canteen: <a href="/">Главная</a>
+        <a href="{{ url_for('dish_list') }}">Список блюд</a>
+        <a href="{{ url_for('profile') }}">Профиль</a>
+        <a href="{{ url_for('logout') }}">Выйти</a>
+    </div>
+    <hr>
+    {% block content %}{% endblock %}
+</body>
+
+</html>
