@@ -1,0 +1,37 @@
+{% extends "_base.html" %}
+
+{% block content %}
+
+<h1>Одобрение пользователей</h1>
+
+{% if users %}
+<form method="POST">
+    <table border="1" cellpadding="5">
+        <tr>
+            <th>Выбрать</th>
+            <th>Имя пользователя</th>
+            <th>Email</th>
+            <th>Роль</th>
+            <th>Дата регистрации</th>
+        </tr>
+        {% for user in users %}
+        <tr>
+            <td><input type="checkbox" name="user_ids" value="{{ user.id }}"></td>
+            <td>{{ user.username }}</td>
+            <td>{{ user.email }}</td>
+            <td>{{ user.role }}</td>
+            <td>{{ user.id }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <p style="margin-top: 10px;">
+        <button type="submit">Одобрить выбранных пользователей</button>
+    </p>
+</form>
+{% else %}
+<p>Нет пользователей, ожидающих одобрения</p>
+{% endif %}
+
+<p style="margin-top: 20px;"><a href="{{ url_for('admin_dashboard') }}">Вернуться на панель</a></p>
+
+{% endblock %}

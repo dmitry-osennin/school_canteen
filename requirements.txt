@@ -3,3 +3,5 @@ Flask-SQLAlchemy
 Flask-Login
 Flask-WTF
 Email-Validator
+pytest==7.4.3
+pytest-flask==1.3.0

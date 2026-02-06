@@ -1,0 +1,71 @@
+{% extends "_base.html" %}
+
+{% block content %}
+
+<h1>Заявки на закупку продуктов</h1>
+
+<h2>Создать новую заявку</h2>
+<form method="POST">
+    {{ form.hidden_tag() }}
+    <p>
+        {{ form.dish_id.label }}<br>
+        {{ form.dish_id() }}<br>
+        {% if form.dish_id.errors %}
+            <span style="color: red;">{{ form.dish_id.errors[0] }}</span>
+        {% endif %}
+    </p>
+    <p>
+        {{ form.quantity.label }}<br>
+        {{ form.quantity(size=10) }}<br>
+        {% if form.quantity.errors %}
+            <span style="color: red;">{{ form.quantity.errors[0] }}</span>
+        {% endif %}
+    </p>
+    <p>
+        {{ form.reason.label }}<br>
+        {{ form.reason(rows=4, cols=60) }}<br>
+        {% if form.reason.errors %}
+            <span style="color: red;">{{ form.reason.errors[0] }}</span>
+        {% endif %}
+    </p>
+    <p>{{ form.submit() }}</p>
+</form>
+
+<h2>Мои заявки</h2>
+{% if requests %}
+<table border="1" cellpadding="5">
+    <tr>
+        <th>Блюдо</th>
+        <th>Количество</th>
+        <th>Причина</th>
+        <th>Статус</th>
+        <th>Дата создания</th>
+    </tr>
+    {% for req in requests %}
+    <tr>
+        <td>{{ req.dish.name }}</td>
+        <td>{{ req.quantity }}</td>
+        <td>{{ req.reason }}</td>
+        <td>
+            {% if req.status == 'pending' %}
+                ⏳ В ожидании
+            {% elif req.status == 'approved' %}
+                ✓ Одобрено
+            {% elif req.status == 'rejected' %}
+                ✗ Отклонено
+            {% endif %}
+        </td>
+        <td>{{ req.created_date.strftime('%Y-%m-%d %H:%M') }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>У вас пока нет заявок</p>
+{% endif %}
+
+<p style="margin-top: 20px;">
+    <a href="{{ url_for('cook_stock') }}">Контроль остатков</a> |
+    <a href="{{ url_for('cook_dashboard') }}">Вернуться на панель</a>
+</p>
+
+{% endblock %}

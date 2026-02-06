@@ -1,0 +1,55 @@
+{% extends "_base.html" %}
+
+{% block content %}
+
+<h1>Отметка о получении питания</h1>
+
+<p>Ваш баланс: <strong>{{ current_user.balance }}₽</strong></p>
+
+<h2>Отметиться на прием пищи</h2>
+<form method="POST">
+    {{ form.hidden_tag() }}
+    <p>
+        {{ form.meal_type.label }}<br>
+        {{ form.meal_type() }}
+    </p>
+    <p>{{ form.submit() }}</p>
+</form>
+
+<h2>Ваши отметки сегодня</h2>
+{% if today_servings %}
+<table border="1" cellpadding="5">
+    <tr>
+        <th>Блюдо</th>
+        <th>Прием пищи</th>
+        <th>Отметка студента</th>
+        <th>Выдано поваром</th>
+    </tr>
+    {% for serving in today_servings %}
+    <tr>
+        <td>{{ serving.dish.name }}</td>
+        <td>{{ serving.meal_type }}</td>
+        <td>
+            {% if serving.marked_by_user %}
+                ✓ {{ serving.marked_by_user.strftime('%H:%M') }}
+            {% else %}
+                —
+            {% endif %}
+        </td>
+        <td>
+            {% if serving.marked_by_cook %}
+                ✓ {{ serving.marked_by_cook.strftime('%H:%M') }}
+            {% else %}
+                ожидается
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>Сегодня вы еще не отмечались</p>
+{% endif %}
+
+<p style="margin-top: 20px;"><a href="{{ url_for('student_menu') }}">Вернуться к меню</a></p>
+
+{% endblock %}

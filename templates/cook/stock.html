@@ -1,0 +1,47 @@
+{% extends "_base.html" %}
+
+{% block content %}
+
+<h1>Контроль остатков продуктов</h1>
+
+<table border="1" cellpadding="5">
+    <tr>
+        <th>Блюдо</th>
+        <th>Прием пищи</th>
+        <th>Остаток (порций)</th>
+        <th>Статус</th>
+    </tr>
+    {% for dish in dishes %}
+    <tr {% if dish.quantity < 10 %}style="background-color: #ffcccc;"
+        {% elif dish.quantity < 20 %}style="background-color: #ffffcc;"
+        {% else %}style="background-color: #ccffcc;"
+        {% endif %}>
+        <td>{{ dish.name }}</td>
+        <td>
+            {% if dish.at_breakfast %}Завтрак{% endif %}
+            {% if dish.at_lunch %}Обед{% endif %}
+        </td>
+        <td>{{ dish.quantity }}</td>
+        <td>
+            {% if dish.quantity < 10 %}
+                ⚠️ Критически мало
+            {% elif dish.quantity < 20 %}
+                ⚡ Мало
+            {% else %}
+                ✓ В наличии
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+<p style="margin-top: 20px;">
+    <em>Легенда: Красный - критически мало (&lt;10), Желтый - мало (10-20), Зеленый - в наличии (&gt;20)</em>
+</p>
+
+<p>
+    <a href="{{ url_for('cook_purchase_requests') }}">Создать заявку на закупку</a> |
+    <a href="{{ url_for('cook_dashboard') }}">Вернуться на панель</a>
+</p>
+
+{% endblock %}

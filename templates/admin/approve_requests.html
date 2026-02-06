@@ -1,0 +1,42 @@
+{% extends "_base.html" %}
+
+{% block content %}
+
+<h1>Согласование заявок на закупку</h1>
+
+{% if requests %}
+<form method="POST">
+    <table border="1" cellpadding="5">
+        <tr>
+            <th>Блюдо</th>
+            <th>Запросил</th>
+            <th>Количество</th>
+            <th>Причина</th>
+            <th>Дата создания</th>
+            <th>Решение</th>
+        </tr>
+        {% for req in requests %}
+        <tr>
+            <td>{{ req.dish.name }}</td>
+            <td>{{ req.cook.username }}</td>
+            <td>{{ req.quantity }}</td>
+            <td>{{ req.reason }}</td>
+            <td>{{ req.created_date.strftime('%Y-%m-%d %H:%M') }}</td>
+            <td>
+                <label><input type="radio" name="request_{{ req.id }}" value="approved"> Одобрить</label>
+                <label><input type="radio" name="request_{{ req.id }}" value="rejected"> Отклонить</label>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    <p style="margin-top: 10px;">
+        <button type="submit">Обработать заявки</button>
+    </p>
+</form>
+{% else %}
+<p>Нет заявок, ожидающих рассмотрения</p>
+{% endif %}
+
+<p style="margin-top: 20px;"><a href="{{ url_for('admin_dashboard') }}">Вернуться на панель</a></p>
+
+{% endblock %}

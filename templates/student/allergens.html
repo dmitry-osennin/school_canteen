@@ -1,0 +1,21 @@
+{% extends "_base.html" %}
+
+{% block content %}
+
+<h1>Управление аллергенами</h1>
+
+<p>Укажите ингредиенты, на которые у вас аллергия. Блюда, содержащие эти ингредиенты, будут отмечены красным цветом в меню.</p>
+
+<form method="POST">
+    {{ form.hidden_tag() }}
+    <p>
+        {{ form.allergens.label }}<br>
+        {{ form.allergens(size=60) }}<br>
+        <small>Пример: говядина, морковь, молоко</small>
+    </p>
+    <p>{{ form.submit() }}</p>
+</form>
+
+<p><a href="{{ url_for('student_menu') }}">Вернуться к меню</a></p>
+
+{% endblock %}

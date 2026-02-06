@@ -1,0 +1,42 @@
+{% extends "_base.html" %}
+
+{% block content %}
+
+<h1>Панель администратора</h1>
+
+<h2>Общая статистика</h2>
+<ul>
+    <li>Общий баланс студентов: <strong>{{ total_balance }}₽</strong></li>
+    <li>Оплат за последнюю неделю: <strong>{{ payments_week }}</strong></li>
+    <li>Выдано блюд сегодня: <strong>{{ servings_today }}</strong></li>
+</ul>
+
+<h2>Популярные блюда (по рейтингу)</h2>
+{% if popular_dishes %}
+<table border="1" cellpadding="5">
+    <tr>
+        <th>Блюдо</th>
+        <th>Количество отзывов</th>
+        <th>Средний рейтинг</th>
+    </tr>
+    {% for dish in popular_dishes %}
+    <tr>
+        <td>{{ dish.name }}</td>
+        <td>{{ dish.review_count }}</td>
+        <td>{{ "%.1f"|format(dish.avg_rating) }} ⭐</td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>Нет отзывов о блюдах</p>
+{% endif %}
+
+<h2>Управление</h2>
+<ul>
+    <li><a href="{{ url_for('admin_approve_users') }}">Одобрение пользователей</a></li>
+    <li><a href="{{ url_for('admin_approve_requests') }}">Согласование заявок на закупку</a></li>
+    <li><a href="{{ url_for('admin_reports') }}">Формирование отчетов</a></li>
+    <li><a href="{{ url_for('user_list') }}">Список всех пользователей</a></li>
+</ul>
+
+{% endblock %}

@@ -1,0 +1,74 @@
+{% extends "_base.html" %}
+
+{% block content %}
+
+<h1>Формирование отчетов</h1>
+
+<h2>Параметры отчета</h2>
+<form method="POST">
+    {{ form.hidden_tag() }}
+    <p>
+        {{ form.date_from.label }}<br>
+        {{ form.date_from() }}<br>
+        {% if form.date_from.errors %}
+            <span style="color: red;">{{ form.date_from.errors[0] }}</span>
+        {% endif %}
+    </p>
+    <p>
+        {{ form.date_to.label }}<br>
+        {{ form.date_to() }}<br>
+        {% if form.date_to.errors %}
+            <span style="color: red;">{{ form.date_to.errors[0] }}</span>
+        {% endif %}
+    </p>
+    <p>{{ form.submit() }}</p>
+</form>
+
+{% if report %}
+<hr>
+<h2>Отчет за период {{ form.date_from.data }} - {{ form.date_to.data }}</h2>
+
+<h3>1. Выданные блюда</h3>
+{% if report.servings %}
+<table border="1" cellpadding="5">
+    <tr>
+        <th>Блюдо</th>
+        <th>Количество порций</th>
+    </tr>
+    {% for serving in report.servings %}
+    <tr>
+        <td>{{ serving.name }}</td>
+        <td>{{ serving.count }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>Нет данных о выданных блюдах</p>
+{% endif %}
+
+<h3>2. Финансовая информация</h3>
+<p>Общая сумма оплат за период: <strong>{{ report.total_payments }}₽</strong></p>
+
+<h3>3. Посещаемость учеников</h3>
+{% if report.attendance %}
+<table border="1" cellpadding="5">
+    <tr>
+        <th>Ученик</th>
+        <th>Количество посещений</th>
+    </tr>
+    {% for attendance in report.attendance %}
+    <tr>
+        <td>{{ attendance.username }}</td>
+        <td>{{ attendance.count }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>Нет данных о посещаемости</p>
+{% endif %}
+
+{% endif %}
+
+<p style="margin-top: 20px;"><a href="{{ url_for('admin_dashboard') }}">Вернуться на панель</a></p>
+
+{% endblock %}

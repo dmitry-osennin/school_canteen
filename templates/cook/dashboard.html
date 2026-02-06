@@ -1,0 +1,36 @@
+{% extends "_base.html" %}
+
+{% block content %}
+
+<h1>Панель повара</h1>
+
+<h2>Статистика за сегодня</h2>
+<ul>
+    <li>Выдано завтраков: <strong>{{ breakfast_count }}</strong></li>
+    <li>Выдано обедов: <strong>{{ lunch_count }}</strong></li>
+</ul>
+
+<h2>Предупреждения</h2>
+{% if low_stock %}
+<p style="color: red;"><strong>Внимание! Низкий остаток продуктов:</strong></p>
+<ul>
+    {% for dish in low_stock %}
+    <li>{{ dish.name }} - осталось {{ dish.quantity }} порций</li>
+    {% endfor %}
+</ul>
+{% else %}
+<p style="color: green;">Все продукты в наличии</p>
+{% endif %}
+
+{% if pending_requests > 0 %}
+<p><strong>У вас {{ pending_requests }} заявок в ожидании одобрения</strong></p>
+{% endif %}
+
+<h2>Быстрые действия</h2>
+<ul>
+    <li><a href="{{ url_for('cook_mark_serving') }}">Учет выданных блюд</a></li>
+    <li><a href="{{ url_for('cook_stock') }}">Контроль остатков</a></li>
+    <li><a href="{{ url_for('cook_purchase_requests') }}">Заявки на закупку</a></li>
+</ul>
+
+{% endblock %}

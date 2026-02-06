@@ -1,0 +1,44 @@
+{% extends "_base.html" %}
+
+{% block content %}
+
+<h1>Учет выданных блюд</h1>
+
+<h2>Выдать питание</h2>
+<form method="POST">
+    {{ form.hidden_tag() }}
+    <p>
+        {{ form.student_username.label }}<br>
+        {{ form.student_username(size=30) }}<br>
+        {% if form.student_username.errors %}
+            <span style="color: red;">{{ form.student_username.errors[0] }}</span>
+        {% endif %}
+    </p>
+    <p>
+        {{ form.meal_type.label }}<br>
+        {{ form.meal_type() }}
+    </p>
+    <p>{{ form.submit() }}</p>
+</form>
+
+<h2>Ученики в очереди</h2>
+{% if waiting %}
+<table border="1" cellpadding="5">
+    <tr>
+        <th>Имя ученика</th>
+        <th>Прием пищи</th>
+    </tr>
+    {% for user, meal_type in waiting %}
+    <tr>
+        <td>{{ user.username }}</td>
+        <td>{{ meal_type }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>Нет учеников в очереди</p>
+{% endif %}
+
+<p style="margin-top: 20px;"><a href="{{ url_for('cook_dashboard') }}">Вернуться на панель</a></p>
+
+{% endblock %}

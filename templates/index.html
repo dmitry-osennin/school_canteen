@@ -2,10 +2,33 @@
 
 {% block content %}
 
-{% if current_user %}
-<h1>Привет, {{ current_user.username }}</h1>
+<h1>Добро пожаловать в систему управления школьной столовой!</h1>
+
+{% if current_user.is_authenticated %}
+    {% if not current_user.is_approved %}
+        <p>Ваш аккаунт ожидает одобрения администратором.</p>
+        <p><a href="{{ url_for('pending') }}">Подробнее</a></p>
+    {% else %}
+        <h2>Здравствуйте, {{ current_user.username }}!</h2>
+        <p>Вы вошли как: <strong>{{ current_user.role }}</strong></p>
+
+        {% if current_user.role == 'student' %}
+            <p>Перейдите к <a href="{{ url_for('student_menu') }}">меню</a> для просмотра доступных блюд.</p>
+        {% elif current_user.role == 'cook' %}
+            <p>Перейдите на <a href="{{ url_for('cook_dashboard') }}">панель повара</a> для управления выдачей блюд.</p>
+        {% elif current_user.role == 'admin' %}
+            <p>Перейдите на <a href="{{ url_for('admin_dashboard') }}">панель администратора</a> для управления системой.</p>
+        {% endif %}
+    {% endif %}
 {% else %}
-<h2>You need to <a href="{{ url_for('logout') }}">login</a> to use this site</h2>
+    <p>Эта система позволяет:</p>
+    <ul>
+        <li><strong>Ученикам</strong> - просматривать меню, оплачивать питание, отмечаться о получении блюд</li>
+        <li><strong>Поварам</strong> - учитывать выданные блюда, контролировать остатки, создавать заявки на закупку</li>
+        <li><strong>Администраторам</strong> - одобрять пользователей, согласовывать заявки, формировать отчеты</li>
+    </ul>
+
+    <p><a href="{{ url_for('login') }}">Войти</a> | <a href="{{ url_for('register') }}">Зарегистрироваться</a></p>
 {% endif %}
 
 {% endblock %}

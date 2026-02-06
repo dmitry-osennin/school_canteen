@@ -1,0 +1,45 @@
+{% extends "_base.html" %}
+
+{% block content %}
+
+<h1>Оплата питания</h1>
+
+<p>Ваш текущий баланс: <strong>{{ balance }}₽</strong></p>
+
+<h2>Разовое пополнение баланса</h2>
+<form method="POST">
+    {{ single_form.hidden_tag() }}
+    <p>
+        {{ single_form.amount.label }}<br>
+        {{ single_form.amount(size=10) }}<br>
+        {% if single_form.amount.errors %}
+            <span style="color: red;">{{ single_form.amount.errors[0] }}</span>
+        {% endif %}
+    </p>
+    <p>{{ single_form.submit_single() }}</p>
+</form>
+
+<hr>
+
+<h2>Оформление абонемента</h2>
+<p>Абонемент позволяет оплатить питание на несколько дней вперед. При наличии абонемента баланс не будет списываться при отметке.</p>
+
+<form method="POST">
+    {{ sub_form.hidden_tag() }}
+    <p>
+        {{ sub_form.meal_type.label }}<br>
+        {{ sub_form.meal_type() }}
+    </p>
+    <p>
+        {{ sub_form.duration.label }}<br>
+        {{ sub_form.duration(size=10) }}<br>
+        {% if sub_form.duration.errors %}
+            <span style="color: red;">{{ sub_form.duration.errors[0] }}</span>
+        {% endif %}
+    </p>
+    <p>{{ sub_form.submit_sub() }}</p>
+</form>
+
+<p style="margin-top: 20px;"><a href="{{ url_for('student_menu') }}">Вернуться к меню</a></p>
+
+{% endblock %}

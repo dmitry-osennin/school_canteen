@@ -1,0 +1,81 @@
+{% extends "_base.html" %}
+
+{% block content %}
+
+<h1>Меню столовой</h1>
+
+<p><a href="{{ url_for('student_allergens') }}">Управление аллергенами</a></p>
+<p>Ваш баланс: <strong>{{ current_user.balance }}₽</strong></p>
+
+<h2>Завтраки</h2>
+<table border="1" cellpadding="5">
+    <tr>
+        <th>Название</th>
+        <th>Состав</th>
+        <th>Вес (г)</th>
+        <th>Цена (₽)</th>
+        <th>Рейтинг</th>
+        <th>Действия</th>
+    </tr>
+    {% for dish in breakfast %}
+    <tr {% if has_allergen(dish) %}style="background-color: #ffcccc;"{% endif %}>
+        <td>{{ dish.name }}</td>
+        <td>{{ dish.composition }}</td>
+        <td>{{ dish.weight }}</td>
+        <td>{{ dish.price }}</td>
+        <td>
+            {% set avg = get_avg_rating(dish) %}
+            {% if avg %}
+                {{ "%.1f"|format(avg) }} ⭐
+            {% else %}
+                нет отзывов
+            {% endif %}
+        </td>
+        <td>
+            <a href="{{ url_for('student_review', dish_id=dish.id) }}">Оставить отзыв</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+<h2>Обеды</h2>
+<table border="1" cellpadding="5">
+    <tr>
+        <th>Название</th>
+        <th>Состав</th>
+        <th>Вес (г)</th>
+        <th>Цена (₽)</th>
+        <th>Рейтинг</th>
+        <th>Действия</th>
+    </tr>
+    {% for dish in lunch %}
+    <tr {% if has_allergen(dish) %}style="background-color: #ffcccc;"{% endif %}>
+        <td>{{ dish.name }}</td>
+        <td>{{ dish.composition }}</td>
+        <td>{{ dish.weight }}</td>
+        <td>{{ dish.price }}</td>
+        <td>
+            {% set avg = get_avg_rating(dish) %}
+            {% if avg %}
+                {{ "%.1f"|format(avg) }} ⭐
+            {% else %}
+                нет отзывов
+            {% endif %}
+        </td>
+        <td>
+            <a href="{{ url_for('student_review', dish_id=dish.id) }}">Оставить отзыв</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+<p style="margin-top: 20px;">
+    <em>Блюда с красным фоном содержат аллергены из вашего списка</em>
+</p>
+
+<p>
+    <a href="{{ url_for('student_payment') }}">Оплата питания</a> |
+    <a href="{{ url_for('student_check_in') }}">Отметиться о получении питания</a>
+</p>
+
+{% endblock %}
