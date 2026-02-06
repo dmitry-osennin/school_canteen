@@ -28,7 +28,11 @@ class User(db.Model, UserMixin):
      # def __repr__(self):
 	#     return "<{}:{}>".format(self.id, self.username)
 
-# Таблица меню столовой
+# dish2meal = db.Table('dish2meal',
+#     db.Column('dish_id', db.Integer, db.ForeignKey('dish.id')),
+#     db.Column('meal_id', db.Integer, db.ForeignKey('meal.id'))
+# )
+
 class Dish(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     name = db.Column(db.String(100), nullable=False)
@@ -36,8 +40,13 @@ class Dish(db.Model):
     weight = db.Column(db.Integer, nullable=False)
     price = db.Column(db.Integer, nullable=False)
     quantity = db.Column(db.Integer, default=0) # Количество на складе
+    at_breakfast = db.Column(db.Boolean, default=0)
+    at_lunch = db.Column(db.Boolean, default=0)
 
-class Meal(db.Model):
-    id = db.Column(db.Integer, primary_key=True)
-    name = db.Column(db.String(100), nullable=False)
-    type = db.Column(db.String(50), nullable=False)
+# # Таблица меню завтраков и обедов
+# class Meal(db.Model):
+#     id = db.Column(db.Integer, primary_key=True)
+#     name = db.Column(db.String(100), nullable=False)
+#     type = db.Column(db.String(50), nullable=False)
+#     dishes = db.relationship('Post', secondary=dish2meal, backref='meal')
+
