@@ -2,36 +2,39 @@
 
 {% block content %}
 
-{% if user %}
-<h1>Username: {{ user.username }}</h1>
+<h1>Профиль: {{ user.username }}</h1>
+
 <ul>
-  <li>Role: {{ user.role }}</li>
-  <li>Username: {{ user.username }}</li>
-  <li>Email: {{ user.email }}</li>
-  <li>Created on: {{ user.created_on }}</li>
-  <li>Updated on: {{ user.updated_on }}</li>
+  <li><strong>Роль:</strong>
+    {% if user.role == 'student' %}Ученик
+    {% elif user.role == 'admin' %}Администратор
+    {% elif user.role == 'cook' %}Повар
+    {% else %}{{ user.role }}
+    {% endif %}
+  </li>
+  <li><strong>Email:</strong> {{ user.email }}</li>
+  <li><strong>Статус:</strong>
+    {% if user.is_approved %}Одобрен{% else %}Ожидает одобрения{% endif %}
+  </li>
+  <li><strong>Дата регистрации:</strong> {{ user.created_on.strftime('%d.%m.%Y %H:%M') }}</li>
 </ul>
 
 {% if user.role == 'student' %}
-<h3> Balance: {{ user.balance }} </h3>
-<h3> Allergens: {{ user.allergens }} </h3>
-<a href="{{ url_for('dish_list') }}">
-  dishes
-</a>
-{% endif %}
-{% else %}
-<h1>Empty username</h1>
-{% endif %}
+<h3>Баланс: {{ user.balance }} руб.</h3>
 
-{% if current_user %}
-<h2>Logged in User details</h2>
-<ul>
-  <li>Username: {{ current_user.username }}</li>
-  <li>Email: {{ current_user.email }}</li>
-  <li>Created on: {{ current_user.created_on }}</li>
-  <li>Updated on: {{ current_user.updated_on }}</li>
-</ul>
+<p><strong>Аллергены:</strong>
+  {% if user.allergens %}
+    {{ user.allergens }}
+  {% else %}
+    Не указаны
+  {% endif %}
+</p>
 
+{% if current_user.id == user.id %}
+<p>
+  <a href="{{ url_for('student_allergens') }}">Редактировать аллергены</a>
+</p>
+{% endif %}
 {% endif %}
 
 {% endblock %}

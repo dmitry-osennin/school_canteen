@@ -1,0 +1,48 @@
+{% extends "_base.html" %}
+
+{% block content %}
+
+<h1>{{ dish.name }}</h1>
+
+<ul>
+    <li><strong>Состав:</strong> {{ dish.composition }}</li>
+    <li><strong>Вес:</strong> {{ dish.weight }} г</li>
+    <li><strong>Цена:</strong> {{ dish.price }} ₽</li>
+    <li><strong>Средний рейтинг:</strong>
+        {% if avg_rating %}
+            {% set rounded = avg_rating|round|int %}
+            <span class="star-filled">{{ "★" * rounded }}</span><span class="star-empty">{{ "☆" * (5 - rounded) }}</span> ({{ reviews|length }})
+        {% else %}
+            нет отзывов
+        {% endif %}
+    </li>
+</ul>
+
+<p><a href="{{ url_for('student_review', dish_id=dish.id) }}">Оставить отзыв</a></p>
+
+<h2>Отзывы</h2>
+
+{% if reviews %}
+<table border="1" cellpadding="5">
+    <tr>
+        <th>Ученик</th>
+        <th>Оценка</th>
+        <th>Комментарий</th>
+        <th>Дата</th>
+    </tr>
+    {% for review in reviews %}
+    <tr>
+        <td>{{ review.user.username }}</td>
+        <td><span class="star-filled">{{ "★" * review.rating }}</span><span class="star-empty">{{ "☆" * (5 - review.rating) }}</span></td>
+        <td>{{ review.comment or '—' }}</td>
+        <td>{{ review.created_date.strftime('%d.%m.%Y %H:%M') }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>Пока нет отзывов об этом блюде.</p>
+{% endif %}
+
+<p><a href="{{ url_for('student_menu') }}">Вернуться к меню</a></p>
+
+{% endblock %}

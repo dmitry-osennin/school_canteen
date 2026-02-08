@@ -15,24 +15,21 @@
         <th>Вес (г)</th>
         <th>Цена (₽)</th>
         <th>Рейтинг</th>
-        <th>Действия</th>
     </tr>
     {% for dish in breakfast %}
     <tr {% if has_allergen(dish) %}style="background-color: #ffcccc;"{% endif %}>
-        <td>{{ dish.name }}</td>
+        <td><a href="{{ url_for('student_dish_detail', dish_id=dish.id) }}">{{ dish.name }}</a></td>
         <td>{{ dish.composition }}</td>
         <td>{{ dish.weight }}</td>
         <td>{{ dish.price }}</td>
         <td>
             {% set avg = get_avg_rating(dish) %}
             {% if avg %}
-                {{ "%.1f"|format(avg) }} ⭐
+                {% set rounded = avg|round|int %}
+                <span class="star-filled">{{ "★" * rounded }}</span><span class="star-empty">{{ "☆" * (5 - rounded) }}</span>
             {% else %}
                 нет отзывов
             {% endif %}
-        </td>
-        <td>
-            <a href="{{ url_for('student_review', dish_id=dish.id) }}">Оставить отзыв</a>
         </td>
     </tr>
     {% endfor %}
@@ -46,24 +43,21 @@
         <th>Вес (г)</th>
         <th>Цена (₽)</th>
         <th>Рейтинг</th>
-        <th>Действия</th>
     </tr>
     {% for dish in lunch %}
     <tr {% if has_allergen(dish) %}style="background-color: #ffcccc;"{% endif %}>
-        <td>{{ dish.name }}</td>
+        <td><a href="{{ url_for('student_dish_detail', dish_id=dish.id) }}">{{ dish.name }}</a></td>
         <td>{{ dish.composition }}</td>
         <td>{{ dish.weight }}</td>
         <td>{{ dish.price }}</td>
         <td>
             {% set avg = get_avg_rating(dish) %}
             {% if avg %}
-                {{ "%.1f"|format(avg) }} ⭐
+                {% set rounded = avg|round|int %}
+                <span class="star-filled">{{ "★" * rounded }}</span><span class="star-empty">{{ "☆" * (5 - rounded) }}</span>
             {% else %}
                 нет отзывов
             {% endif %}
-        </td>
-        <td>
-            <a href="{{ url_for('student_review', dish_id=dish.id) }}">Оставить отзыв</a>
         </td>
     </tr>
     {% endfor %}

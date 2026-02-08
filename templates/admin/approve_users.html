@@ -20,7 +20,7 @@
             <td>{{ user.username }}</td>
             <td>{{ user.email }}</td>
             <td>{{ user.role }}</td>
-            <td>{{ user.id }}</td>
+            <td>{{ user.created_on.strftime('%d.%m.%Y %H:%M') }}</td>
         </tr>
         {% endfor %}
     </table>

@@ -326,6 +326,18 @@ def student_review(dish_id):
     return render_template('student/review.html', dish=dish, form=form)
 
 
+@app.route('/student/dish/<int:dish_id>')
+@role_required('student')
+def student_dish_detail(dish_id):
+    """Страница блюда с информацией и отзывами"""
+    dish = Dish.query.get_or_404(dish_id)
+    reviews = Review.query.filter_by(dish_id=dish_id).order_by(Review.created_date.desc()).all()
+    avg_rating = None
+    if reviews:
+        avg_rating = sum(r.rating for r in reviews) / len(reviews)
+    return render_template('student/dish_detail.html', dish=dish, reviews=reviews, avg_rating=avg_rating)
+
+
 # === Функционал для поваров ===
 
 @app.route('/cook/dashboard')
